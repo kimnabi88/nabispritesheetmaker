@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Nabi Sprite Sheet Maker</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">N</span>
+          <div>
+            <h1>Nabi Sprite Sheet Maker</h1>
+            <p>자르기와 합치기를 한 화면에서 처리합니다.</p>
+          </div>
+        </div>
+
+        <div class="mode-tabs" role="tablist" aria-label="작업 모드">
+          <button class="mode-tab active" data-mode="slice" type="button">Slice</button>
+          <button class="mode-tab" data-mode="pack" type="button">Pack</button>
+        </div>
+
+        <section class="panel" data-panel="slice">
+          <h2>원본 이미지</h2>
+          <label class="drop-zone" for="sourceInput" id="sourceDrop">
+            <input id="sourceInput" type="file" accept="image/*" />
+            <span>이미지 업로드 또는 드롭</span>
+            <small>PNG, JPG, WebP, GIF</small>
+          </label>
+
+          <div class="control-grid">
+            <label>
+              행
+              <input id="sliceRows" type="number" min="1" max="128" value="4" />
+            </label>
+            <label>
+              열
+              <input id="sliceCols" type="number" min="1" max="128" value="4" />
+            </label>
+          </div>
+
+          <div class="button-row">
+            <button id="makeGridBtn" type="button">격자 생성</button>
+            <button id="clearSlicesBtn" type="button">슬라이스 지우기</button>
+          </div>
+
+          <div class="hint">
+            캔버스 위에서 마우스로 드래그하면 포토샵 Slice처럼 원하는 영역을 직접 추가합니다.
+          </div>
+        </section>
+
+        <section class="panel hidden" data-panel="pack">
+          <h2>조각 이미지</h2>
+          <label class="drop-zone" for="spritesInput" id="spritesDrop">
+            <input id="spritesInput" type="file" accept="image/*" multiple />
+            <span>이미지 여러 장 업로드 또는 드롭</span>
+            <small>잘라낸 조각도 자동으로 목록에 추가됩니다.</small>
+          </label>
+
+          <label>
+            배치 모드
+            <select id="packMode">
+              <option value="grid">Grid</option>
+              <option value="horizontal">Horizontal</option>
+              <option value="vertical">Vertical</option>
+              <option value="best">Best Fit</option>
+            </select>
+          </label>
+
+          <div class="control-grid">
+            <label>
+              행
+              <input id="packRows" type="number" min="1" max="128" value="4" />
+            </label>
+            <label>
+              열
+              <input id="packCols" type="number" min="1" max="128" value="4" />
+            </label>
+            <label>
+              패딩
+              <input id="padding" type="number" min="0" max="256" value="0" />
+            </label>
+            <label>
+              줌
+              <select id="zoom">
+                <option value="fit">Fit</option>
+                <option value="0.5">50%</option>
+                <option value="1" selected>100%</option>
+                <option value="2">200%</option>
+                <option value="4">400%</option>
+              </select>
+            </label>
+          </div>
+
+          <label>
+            배경색
+            <input id="backgroundColor" type="color" value="#000000" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>내보내기</h2>
+          <div class="stats" id="stats">이미지를 업로드하세요.</div>
+          <div class="button-row stack">
+            <button id="extractBtn" type="button">슬라이스를 조각으로 추가</button>
+            <button id="downloadSlicesBtn" type="button">조각 PNG 각각 저장</button>
+            <button id="downloadPngBtn" type="button">Sprite PNG 저장</button>
+            <button id="downloadCssBtn" type="button">CSS 저장</button>
+            <button id="downloadJsonBtn" type="button">JSON 저장</button>
+          </div>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <header class="toolbar">
+          <div>
+            <strong id="canvasTitle">Slice Workspace</strong>
+            <span id="canvasMeta">이미지를 올리면 편집할 수 있습니다.</span>
+          </div>
+          <button id="resetBtn" type="button">초기화</button>
+        </header>
+
+        <div class="canvas-stage" id="stage">
+          <canvas id="canvas" width="960" height="640"></canvas>
+          <div class="empty-state" id="emptyState">
+            <strong>이미지를 업로드하세요</strong>
+            <span>왼쪽 패널에서 원본 또는 조각 이미지를 선택할 수 있습니다.</span>
+          </div>
+        </div>
+
+        <section class="sprite-list">
+          <div class="list-head">
+            <h2>Sprites</h2>
+            <span id="spriteCount">0개</span>
+          </div>
+          <div id="spriteList" class="sprite-grid"></div>
+        </section>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>

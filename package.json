@@ -1,0 +1,50 @@
+{
+  "name": "nabispritesheetmaker",
+  "version": "1.0.0",
+  "description": "A clean sprite sheet maker with grid slicing, manual drag slicing, and sprite packing.",
+  "main": "electron/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "check": "node --check app.js && node --check electron/main.cjs",
+    "dist": "electron-builder --win portable"
+  },
+  "keywords": [
+    "sprite",
+    "spritesheet",
+    "slice",
+    "image",
+    "electron"
+  ],
+  "author": "kimnabi88",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^31.7.7",
+    "electron-builder": "^24.13.3"
+  },
+  "build": {
+    "appId": "com.kimnabi88.nabispritesheetmaker",
+    "productName": "Nabi Sprite Sheet Maker",
+    "artifactName": "${productName}-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "index.html",
+      "styles.css",
+      "app.js",
+      "electron/main.cjs",
+      "assets/icon.ico"
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": [
+        {
+          "target": "portable",
+          "arch": [
+            "x64"
+          ]
+        }
+      ]
+    },
+    "portable": {
+      "artifactName": "NabiSpriteSheetMaker-${version}-Windows-x64.exe"
+    }
+  }
+}
